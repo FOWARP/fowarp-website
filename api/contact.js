@@ -67,8 +67,9 @@ module.exports = async (req, res) => {
 
   const user = process.env.HIWORKS_EMAIL;
   const pass = process.env.HIWORKS_PASSWORD;
-  if (!user || !pass) {
-    console.error('HIWORKS_EMAIL / HIWORKS_PASSWORD 환경변수가 설정되지 않았습니다.');
+  // HQ 경유(HQ_RELAY_KEY)로 보낼 때는 비밀번호가 HQ 에만 있으니 여기엔 없어도 된다.
+  if (!process.env.HQ_RELAY_KEY && (!user || !pass)) {
+    console.error('HQ_RELAY_KEY 또는 HIWORKS_EMAIL / HIWORKS_PASSWORD 환경변수가 설정되지 않았습니다.');
     return res.status(500).json({ error: '서버 메일 설정이 없습니다.' });
   }
 

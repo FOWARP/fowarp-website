@@ -157,7 +157,7 @@ async function alertBroken(out) {
   try {
     const user = process.env.HIWORKS_EMAIL;
     const pass = process.env.HIWORKS_PASSWORD;
-    if (!user || !pass) return;
+    if (!process.env.HQ_RELAY_KEY && (!user || !pass)) return; // HQ 경유면 비밀번호가 없어도 된다
     if (!(await stat.once('alert:push-broken', 86400))) return;
 
     const why = out.skipped
