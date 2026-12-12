@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>단백킹 by FOWARP</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta name="description" content="단백킹 브랜드 디자인. 단백질을 가장 맛있게 즐기는 방법, PROTEIN KING을 브랜딩 하였습니다.">
+  <link rel="canonical" href="https://fowarp.com/danbaekking">
+
+  <!-- Open Graph (카카오톡·페이스북·슬랙) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FOWARP">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="단백킹 by FOWARP">
+  <meta property="og:description" content="브랜드의 성장에 필요한 전략과 디자인을 제안합니다. Design &amp; Branding by FOWARP.">
+  <meta property="og:url" content="https://fowarp.com/danbaekking">
+  <meta property="og:image" content="https://fowarp.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FOWARP">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="단백킹 by FOWARP">
+  <meta name="twitter:description" content="브랜드의 성장에 필요한 전략과 디자인을 제안합니다. Design &amp; Branding by FOWARP.">
+  <meta name="twitter:image" content="https://fowarp.com/og-image.png">
+  <link rel="preload" href="/fonts/KarlsbaderGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/KarlsbaderGrotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="prefetch" href="/contact">
+  <script src="/js/lenis.min.js"></script>
+  <style>
+    /*
+      --vw = min(window.innerWidth, 1920) / 100  (JS로 설정)
+      1920px 기준: 모든 크기는 calc(var(--vw) * X) 사용
+    */
+    @font-face {
+      font-family: 'Karlsbader Grotesk';
+      src: url('/fonts/KarlsbaderGrotesk-400.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    /* 타이틀이 font-weight:600 을 쓰는데 이 선언이 없으면 브라우저가 400 을
+       강제로 부풀리는 합성 볼드(faux bold)를 쓴다. 맥은 티가 덜 나지만
+       윈도우 DirectWrite 에서는 눈에 띄게 두꺼워진다 → 실제 600 서체 선언 */
+    @font-face {
+      font-family: 'Karlsbader Grotesk';
+      src: url('/fonts/KarlsbaderGrotesk-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Karlsbader Grotesk';
+      src: url('/fonts/KarlsbaderGrotesk-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root { --vw: 19.2px; --vwFont: 19.2px; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { position: relative; background: #fff; overflow-x: hidden; -webkit-font-smoothing: antialiased; position: relative; max-width: 2560px; margin: 0 auto; }
+
+    /* ─── HEADER ─────────────────────────────── */
+    /* 시안B 헤더: 마키바 흰 배경 + #D9D9D9 헤어라인, 로고 없이 텍스트만 */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      z-index: 100;
+      background: #fff;
+    }
+
+    /* 진입 모션: 헤더 오브젝트(로고·마키 텍스트·네비·CTA·모바일 메뉴 버튼)는
+       선이 다 그어진 뒤 갤러리 라벨과 같은 시점에 함께 등장한다. */
+    .marquee-track,
+    .header-logo-center,
+    .header-nav,
+    .header-cta,
+    .menu-toggle {
+      opacity: 0;
+      animation: revContent 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+    }
+
+    /* 헤더 전용 세로 괘선.
+       .header 는 fixed + z-index 로 자체 스택 컨텍스트라 바깥 .grid-rules 를
+       배경과 텍스트 사이에 끼워 넣을 수 없다 → 헤더 안에 같은 괘선을 따로 그린다.
+       .header 배경 위, 마키/네비/로고(둘 다 positioned)보다 먼저 그려져 텍스트에 안 걸린다.
+       i 를 100vh 로 두고 컨테이너에서 잘라내 바깥 괘선과 그어지는 속도가 정확히 같다. */
+    .header-rules {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: calc(2560px - 40px);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .header-rules i {
+      position: absolute;
+      top: 0;
+      height: 100vh;
+      width: 1px;
+      background: #D9D9D9;
+    }
+    .header-rules i:nth-child(1) { left: 0; }
+    .header-rules i:nth-child(2) { left: 16.6667%; }
+    .header-rules i:nth-child(3) { left: 33.3333%; }
+    .header-rules i:nth-child(4) { left: 50%; }
+    .header-rules i:nth-child(5) { left: 66.6667%; }
+    .header-rules i:nth-child(6) { left: 83.3333%; }
+    .header-rules i:nth-child(7) { left: 100%; margin-left: -1px; }
+
+    /* 헤더 가로선 2개(마키바 아래·헤더 아래)도 갤러리 가로선과 같은 모션을 탄다.
+       border/box-shadow 는 애니메이션이 안 되므로 pseudo-element 로 그린다.
+       절대배치라 레이아웃 높이를 먹지 않아 마키 텍스트 수직 중앙도 유지된다. */
+    .header::after,
+    .marquee-bar-inner::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: #D9D9D9;
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: revLineX 0.75s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    /* 마키 섹션: 흰 배경 + 상단 패딩 */
+    .marquee-section {
+      width: 100%;
+      padding: 0;
+      background: transparent;
+    }
+
+    .marquee-bar {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .marquee-bar-inner {
+      /* 배경을 두면 헤더 괘선을 가린다. 헤더가 이미 흰색이라 불필요 */
+      position: relative;
+      width: 100%;
+      height: calc(var(--vwFont) * 2.083); /* 40px */
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .marquee-set {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--vwFont) * 7.344); /* Figma 141px */
+      padding-right: calc(var(--vwFont) * 7.344);
+      flex-shrink: 0;
+    }
+
+    .marquee-text {
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: calc(var(--vwFont) * 0.729);  /* 14px */
+      line-height: 1.32;
+      color: #000;
+      white-space: nowrap;
+    }
+
+    /* 한글/영문 마퀴 텍스트 크기 개별 조정용 훅 (현재는 동일 크기) */
+    .marquee-text-ko { font-size: calc(var(--vwFont) * 0.729); }
+
+    .marquee-logo {
+      height: calc(var(--vwFont) * 0.852);
+      width: auto;
+      display: block;
+      filter: invert(1);
+    }
+
+    /* 메인 헤더 바 */
+    .header-main {
+      width: 100%;
+      max-width: 2560px;
+      margin: 0 auto;
+      height: calc(var(--vwFont) * 3.125); /* 1920px 기준 60px, 그 이하는 비례 축소 */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      position: relative;
+    }
+
+    .header-logo-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: block;
+      line-height: 0;
+    }
+
+    .header-logo-center img {
+      height: calc(var(--vwFont) * 1.4);   /* 시안A와 동일 (26.88px) */
+      width: auto;
+      display: block;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: calc(var(--vwFont) * 4.167 * var(--nav-k, 1)); /* 80px */
+      align-items: center;
+    }
+
+    .header-nav a,
+    .header-nav > span {
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: calc(var(--vwFont) * 0.729);
+      text-decoration: none;
+      color: #B7B7B7;   /* 비활성 카테고리 */
+      text-transform: capitalize;
+    }
+
+    .header-nav a.active,
+    .header-nav > span.active { color: #000; }
+
+    .header-cta {
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+      color: #fff;
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: calc(var(--vwFont) * 0.729);
+      padding: calc(var(--vwFont) * 0.625) calc(var(--vwFont) * 0.729);
+      border-radius: calc(var(--vwFont) * 0.417);   /* 예전 시안과 동일 (1920 기준 8px) */
+      text-decoration: none;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+
+    @keyframes ctaSheen {
+      0%, 100% { transform: translateX(-130%) skewX(-18deg); }
+      50% { transform: translateX(360%) skewX(-18deg); }
+    }
+    .header-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: ctaSheen 3s ease-in-out infinite;
+    }
+
+    /* ─── MOBILE MENU (텍스트 버튼) ──────────────────── */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      z-index: 101;
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      color: #000;
+      text-transform: capitalize;
+      /* 글자를 줄인 대신 터치 영역은 유지 (헤더 바 52px 안에서 세로 중앙) */
+      min-height: 44px;
+    }
+
+    /* ─── 모바일 드롭다운 (Figma 440:1394) ───────────
+       헤더 뒤에 숨어 있다가 아래로 밀려 내려온다. 헤더를 뺀 본문은
+       backdrop-filter 로 흐려지고 흰색 80% 를 덮어 밝아진다. */
+    .menu-overlay {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      pointer-events: none;
+      transition: background-color 0.42s cubic-bezier(0.85, 0, 0.15, 1),
+                  backdrop-filter 0.42s cubic-bezier(0.85, 0, 0.15, 1),
+                  -webkit-backdrop-filter 0.42s cubic-bezier(0.85, 0, 0.15, 1);
+    }
+    body.menu-open .menu-overlay {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: auto;
+    }
+
+    /* 패널이 헤더 위로 삐져나오지 않게 잘라내는 래퍼 */
+    .menu-clip {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .mobile-menu {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: #fff;
+      /* 시안 440:1394 — 항목(4×38) 아래 14px 여백 뒤 닫는 선 */
+      padding-bottom: 14px;
+      border-bottom: 1px solid #D9D9D9;
+      transform: translateY(-100%);
+      transition: transform 0.42s cubic-bezier(0.85, 0, 0.15, 1);
+    }
+    body.menu-open .mobile-menu {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-menu a,
+    .mobile-menu span {
+      position: relative;
+      z-index: 1;            /* 괘선보다 위 — 사이트 전역 규칙과 동일 */
+      display: flex;
+      align-items: center;
+      height: 38px;   /* 시안 30 → 누리 확정 38 (9/30) */
+      padding: 0 20px;   /* 메인 헤더 모바일 좌우 마진(20px)과 통일 */
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1;
+      color: #000;
+      text-decoration: none;
+      text-transform: capitalize;
+      border-bottom: 1px solid #D9D9D9;
+    }
+
+    /* 페이지 세로 괘선이 메뉴 위로도 이어진다 */
+    .menu-rules { position: absolute; inset: 0 10px; pointer-events: none; }
+    .menu-rules i { position: absolute; top: 0; bottom: 0; width: 1px; background: #D9D9D9; }
+    .menu-rules i:nth-child(1) { left: 0; }
+    .menu-rules i:nth-child(2) { left: 50%; }
+    .menu-rules i:nth-child(3) { left: 100%; margin-left: -1px; }
+
+    /* ─── PAGE BODY ───────────────────────────── */
+    /* 가로선을 화면 끝까지 흘려야 해서 좌우 패딩은 갤러리가 직접 갖는다 */
+    .page-body {
+      padding-top: calc(var(--vwFont) * 9.167);  /* Figma 첫 가로선 y=176 */
+      padding-left: 0;
+      padding-right: 0;
+      padding-bottom: calc(var(--vw) * 4.167);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 세로 괘선 — 문서 전체 높이 관통 (Figma 378:1290, #D9D9D9 1px) */
+    /* Figma 레이어 순서상 괘선 프레임이 헤더·갤러리보다 위에 있다
+       → 헤더(z-index:100) 위로 올려 헤더 구간에도 선이 지나가게 한다.
+       호버 시 회색 블록(#F5F5F5)에도 가려지지 않는다. */
+    /* 문서 전체(4800px+)를 0.5s 에 그으면 번쩍이듯 지나가 모션이 죽는다.
+       괘선은 위치가 고정된 균일한 세로선이라 fixed 로 뷰포트 높이만 그려도
+       스크롤 중 외형이 동일하다 → 예비 시안의 '한 칸 높이를 0.5s' 와 같은 속도감. */
+    .grid-rules {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: calc(100% - 40px);
+      pointer-events: none;
+      /* 항상 최하단. 헤더 구간 괘선은 .header-rules 가 헤더 배경 위에 따로 그린다 */
+      z-index: 0;
+    }
+    .grid-rules i {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: #D9D9D9;
+    }
+    .grid-rules i:nth-child(1) { left: 0; }
+    .grid-rules i:nth-child(2) { left: 16.6667%; }
+    .grid-rules i:nth-child(3) { left: 33.3333%; }
+    .grid-rules i:nth-child(4) { left: 50%; }
+    .grid-rules i:nth-child(5) { left: 66.6667%; }
+    .grid-rules i:nth-child(6) { left: 83.3333%; }
+    .grid-rules i:nth-child(7) { left: 100%; margin-left: -1px; }
+
+    /* ─── DETAIL (Figma 426:1358) ────────────────
+       1920 기준: 좌우 마진 20, 6열(313.33), 괘선 7줄.
+       가로선 y=176 / y=331, 미디어 y=358 부터 10px 간격 */
+    .hline {
+      width: 100%;
+      height: 1px;
+      background: #D9D9D9;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    .hline.is-visible {
+      animation: revLineX 0.75s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: start;
+      margin: 0 20px;
+    }
+    .info-row > * { padding: 10px; }
+    .info-title { grid-column: span 1; display: flex; flex-direction: column; gap: calc(var(--vw) * 0.417); }
+    /* 1920 이상에서 T1 이 26px 로 커지면 600 이 과하게 두꺼워 보인다.
+       맥북 14(1512, 20.5px/600)의 시각 굵기에 맞춰 500 으로 낮춘다. */
+    @media (min-width: 1920px) {
+      .info-name { font-weight: 500; }
+    }
+    h1.info-name { margin: 0; }
+    .info-name {
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: calc(var(--vwFont) * 1.354); /* 26px */
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #000;
+    }
+    .info-desc {
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: calc(var(--vwFont) * 0.833); /* 16px */
+      font-weight: 400;
+      line-height: 1.2;
+      color: #000;
+    }
+    .info-en    { grid-column: span 3; }
+    .info-ko    { grid-column: span 2; }
+
+    /* 영문 Karlsbader Grotesk / 국문 Pretendard — 본문 18px, 행간 1.5 */
+    .info-en, .info-ko {
+      font-size: calc(var(--vwFont) * 0.938);
+      font-weight: 400;
+      line-height: 1.5;
+      color: #000;
+    }
+    /* 국문만 1px 크게 */
+    .info-ko { font-size: calc(var(--vwFont) * 0.990); }
+    .info-en { font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif; }
+    .info-ko { font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif; }
+
+    .project-media {
+      margin: 10px 30px 0;   /* 상하좌우 모두 텍스트 블록과 동일 */
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ─── PROJECT MEDIA (기존 페이지에서 계승) ─── */
+    .media-block {
+      width: 100%;
+      overflow: hidden;
+      background: #080808;
+      position: relative;
+    }
+
+    .media-block video,
+    .media-block img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ─── 스크롤 배경 전환 ─────────────────────────────────────
+       본문 미디어 구간은 검정 배경이지만 페이지 진입부터 검정이 아니라,
+       .dark-start 블록이 다가오면 흰색→검정으로 자연스럽게 전환된다
+       (RETURNITY·NO SUGAR ADDED와 동일 패턴).
+       .bg-anim 은 최초 판정 직후에 붙인다 — 로드 시점 색 깜빡임 방지 */
+    /* ─── 배경이 검정으로 바뀌면 헤더도 함께 반전 ───
+       괘선은 #686868 로 낮추고, 헤더 구간 괘선(.header-rules)은 헤더 fill 위에
+       그대로 남겨 본문 괘선과 한 줄로 이어지게 한다. */
+    .header, .marquee-text, .header-nav a, .header-cta,
+    .menu-toggle, .header-logo-center img, .mobile-menu, .mobile-menu a,
+    .grid-rules i, .header-rules i, .header::after, .marquee-bar-inner::after,
+    .site-footer, .footer-info a {
+      transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                  color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                  filter 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body.is-dark .header { background: #000; }
+    body.is-dark .marquee-text { color: #fff; }
+    body.is-dark .header-nav a, body.is-dark .header-nav > span { color: #B7B7B7; }
+    body.is-dark .header-nav a.active, body.is-dark .header-nav > span.active { color: #fff; }
+    body.is-dark .menu-toggle { color: #fff; }
+    body.is-dark .header-logo-center img { filter: invert(1); }
+    body.is-dark .header-cta { background: #fff; color: #000; }
+    body.is-dark .mobile-menu { background: #000; border-top-color: #fff; border-bottom-color: #fff; }
+    body.is-dark .mobile-menu a, body.is-dark .mobile-menu span { color: #fff; border-bottom-color: #fff; }
+    body.is-dark .grid-rules i,
+    body.is-dark .header-rules i,
+    body.is-dark .header::after,
+    body.is-dark .marquee-bar-inner::after { background: #686868; }
+    /* 푸터는 배경이 없어 검정 위에서 글자가 묻힌다 → 헤더와 같이 반전 */
+    body.is-dark .site-footer { color: #fff; border-top-color: #686868; }
+    body.is-dark .footer-info a { color: #fff; }
+
+    body.bg-anim { transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+    body.is-dark { background: #000; }
+
+    /* 누끼컷이 페이지 배경 위에 그대로 얹히도록 미디어 블록 자체 배경은 제거 */
+    .media-block { background: transparent; }
+
+    /* 블록 간 여백은 원본 실측값을 블록마다 margin-top 으로 직접 지정한다
+       (원본은 간격이 균일하지 않고 일부 구간은 음수로 겹침) */
+
+    /* 가로 나열 로우 — 폭·간격 모두 원본 실측 */
+    .media-row { display: flex; }
+    .media-row .media-block { min-width: 0; }
+
+    /* 세로 연속 스트립 — 원본에서 간격 0으로 이어붙은 세로 이미지 묶음, 중앙 정렬 */
+    .media-strip { display: flex; flex-direction: column; gap: 0; margin-left: auto; margin-right: auto; }
+    .media-strip .media-block { width: 100%; }
+
+    /* 2열 그리드 (Unknot 제품컷) — 원본은 간격 0 이지만 사진 사이를 10px 띄움 */
+    .media-grid-2x { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .media-grid-2x .media-block { width: 100%; }
+
+    /* 자유 배치 컴포지션 — 좌우로 흘러넘치고 서로 겹치는 누끼컷 구간 */
+    .media-canvas { position: relative; width: 100%; }
+    .media-canvas .canvas-item { position: absolute; }
+    .media-canvas .canvas-item img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+    
+    body.bg-anim { transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+    body.is-dark { background: #000; }
+
+    /* ─── FOOTER (Figma 446:1533) ─────────────────
+       높이 80, 상단 #D9D9D9 헤어라인, 좌우 콘텐츠 30px(괘선 20 + 10).
+       배경을 비워 페이지 세로 괘선이 그대로 관통하게 둔다. */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(var(--vw) * 1.042);
+      min-height: calc(var(--vwFont) * 4.167);   /* 80px */
+      padding: calc(var(--vw) * 1.042) 30px;     /* 20px / 30px */
+      border-top: 1px solid #D9D9D9;
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: calc(var(--vwFont) * 0.729);    /* 14px */
+      line-height: 1.32;
+      color: #000;
+    }
+    /* Figma 블록 비율 550 : 800 : 550 — 중앙 그룹 위치를 고정한다 */
+    .footer-intro {
+      flex: 55 0 0;
+      align-self: flex-start;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--vw) * 0.26);               /* 5px */
+      white-space: nowrap;
+    }
+    .footer-info {
+      flex: 80 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--vw) * 2.083);              /* 40px */
+      white-space: nowrap;
+    }
+    .footer-info a { color: inherit; text-decoration: none; }
+    .footer-copy { flex: 55 0 0; white-space: nowrap; text-align: right; }
+
+    /* ─── SCROLL REVEAL ─────────────────────── */
+    @keyframes revLineX   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes revLineY   { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes revContent { from { opacity: 0; } to { opacity: 1; } }
+
+    .grid-rules i,
+    .header-rules i {
+      transform: scaleY(0);
+      transform-origin: top center;
+      animation: revLineY 0.6s cubic-bezier(0.85, 0, 0.15, 1) 0.3s forwards;
+    }
+
+    .reveal { opacity: 0; }
+    .reveal.is-visible { animation: revContent 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    /* 첫 화면에서 이미 보이던 요소는 선이 다 그어진 뒤 텍스트와 '함께' 등장.
+       스크롤로 들어오는 요소는 지연 없이 바로 뜬다 (기다리면 굼떠 보임) */
+    .reveal.is-intro.is-visible { animation-duration: 0.75s; animation-delay: 0.9s; }
+
+    /* ─── MOBILE ──────────────────────────────── */
+    @media (max-width: 767px) {
+      /* 푸터: 세로로 쌓고 좌우 여백은 본문과 동일하게 */
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        min-height: 0;
+        padding: 20px 20px 28px;
+        font-size: 12px;
+      }
+      .footer-intro, .footer-info, .footer-copy { flex: none; width: 100%; }
+      .footer-intro { white-space: normal; gap: 3px; }
+      .footer-info { flex-wrap: wrap; justify-content: flex-start; gap: 6px 16px; white-space: normal; }
+      .footer-copy { text-align: left; white-space: normal; }
+
+      /* 모바일: 첫 화면(.is-intro)만 모션. 스크롤로 들어오는 것들은
+         이미 불러와진 상태로 두어 등장 모션이 발생하지 않는다 */
+      .reveal.is-visible:not(.is-intro) { animation: none; opacity: 1; }
+      .hline.is-visible:not(.is-intro) { animation: none; transform: scaleX(1); }
+
+      .marquee-section { padding: 0; }
+      .marquee-bar-inner { height: 28px; border-radius: 0; }
+      .marquee-text { font-size: 11px; }
+      .marquee-text-ko { font-size: 12px; }
+      .marquee-logo { height: 13px; }
+      .marquee-set { gap: calc(var(--vwFont) * 10.416); padding-right: calc(var(--vwFont) * 10.416); } /* 데스크탑 대비 2배 */
+
+      /* 괘선(16px)보다 8px 안쪽으로 — PC(괘선 20 / 콘텐츠 30)와 같은 규칙 */
+      .header-main { height: 52px; padding: 0 20px; }
+      .header-logo-center img { height: 16px; }
+      .header-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-nav { gap: 10px; }
+      .header-nav a,
+      .header-nav > span { font-size: 11px; }
+      .header-cta { font-size: 9.6px; padding: 6.4px 9.6px; border-radius: 4.8px; }
+
+      .page-body {
+        padding-top: 92px;
+        /* 좌우 패딩은 갤러리(.project-gallery)가 직접 갖는다 — 여기에 두면
+           갤러리 패딩과 합산돼 셀이 40px 에서 시작한다 */
+        padding-left: 0;
+        padding-right: 0;
+        padding-bottom: 60px;
+      }
+
+      .grid-rules { left: 10px; right: 10px; }
+      .header-rules { width: calc(100% - 20px); }
+      /* 6열 → 2열: 가운데(4번)만 남기고 나머지 내부 괘선 숨김 */
+      .grid-rules i:nth-child(2), .grid-rules i:nth-child(3),
+      .grid-rules i:nth-child(5), .grid-rules i:nth-child(6),
+      .header-rules i:nth-child(2), .header-rules i:nth-child(3),
+      .header-rules i:nth-child(5), .header-rules i:nth-child(6) { display: none; }
+
+      .info-row { grid-template-columns: 1fr; margin: 0 10px; }
+      .info-title, .info-en, .info-ko { grid-column: span 1; padding: 10px; }
+      .info-title { gap: 5px; }   /* 메인 갤러리 라벨과 동일 */
+      .info-en, .info-ko { font-size: 13px; }
+      .info-ko { font-size: 14px; }
+      .info-name { font-size: 18px; }
+      .info-desc { font-size: 12px; }
+      .project-media { margin: 10px 20px 0; gap: 6px; }
+      /* 세로로 쌓되 PC 비율은 그대로 유지 (16:9 강제하던 규칙 제거) */
+      /* flex 로 정의된 페이지(kohonjin 등)도 있어 두 축 모두 세로로 */
+      .media-row-2col { grid-template-columns: 1fr; flex-direction: column; gap: 6px; }
+      /* 세로 스택에서 inline flex-basis 가 높이를 0 으로 만들던 문제 */
+      .media-row > .media-block { flex: none !important; width: 100% !important; }
+      /* 2열 포스터·PC 전용 중앙정렬 폭 → 좌우 마진까지 꽉 채움 */
+      .media-grid-2 { grid-template-columns: 1fr; }
+      /* PC 전용 33.333vw 중앙정렬 해제 — 좌우 마진(20px)은 다른 미디어와 동일하게 */
+      .project-media.narrow { width: auto; margin-left: 20px; margin-right: 20px; }
+      .narrow-960 { width: 100%; margin-left: 0; margin-right: 0; }
+      /* ── 기존 페이지에서 계승 ── */
+      .media-row { flex-direction: column; gap: 8px; }
+      .media-grid-2x { grid-template-columns: 1fr 1fr; }
+      .media-canvas { aspect-ratio: auto !important; display: flex; flex-direction: column; gap: 8px; }
+      .media-canvas .canvas-item { position: static !important; left: auto !important; top: auto !important; width: 100% !important; /* 세로 스택으로 바뀌므로 회전도 해제 — 안 풀면 회전한 모서리가 넘쳐서 가로 스크롤이 생긴다 */ transform: none !important; }
+
+      .overlay-row    { flex-direction: column; align-items: flex-start !important; gap: 6px; }
+      .overlay-top    { font-size: 9px !important; }
+      .overlay-big    { font-size: 15px !important; }
+      .overlay-small  { font-size: 9px !important; max-width: 100% !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .overlay-body   { font-size: 9px !important; max-width: 100% !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+      /* RETURNITY / An Túr Solais: 모바일에서 크롭·텍스트 줄바꿈이 깨져
+         텍스트가 미리 합성된 전용 썸네일로 교체 (HTML 오버레이는 숨김) */
+      .media-desktop-only { display: none !important; }
+      /* 리터니티는 시안B 크롭이 셀 비율(0.8)과 같아 모바일에서도 그대로 쓴다.
+         (예비 시안의 텍스트 합성 썸네일은 구 디자인 전용) */
+      .tile-returnity .media-desktop-only { display: block !important; }
+      .tile-returnity .media-mobile-only  { display: none !important; }
+      .media-mobile-only  { display: block !important; width: 100%; height: 100%; object-fit: cover; }
+      .returnity-overlay, .antursolais-overlay { display: none !important; }
+    }
+  
+    /* ─── 윈도우 렌더링 보정 ────────────────────────────────────────
+       DirectWrite 는 맥보다 글자를 두껍게 그린다. -webkit-font-smoothing 은
+       윈도우에서 효과가 없고, Karlsbader 는 400 보다 얇은 웨이트가 없어
+       배경색과 같은 색의 얇은 외곽선으로 글자를 깎는다 (0.004em, 실측 -5%).
+       두께는 em 단위 — px 고정이면 작은 글자만 과하게 깎인다.
+       외곽선 색은 반드시 '글자 뒤 배경색'과 같아야 한다. */
+    body.is-win .marquee-text, body.is-win .marquee-text-ko,
+    body.is-win .header-nav a, body.is-win .header-nav > span, body.is-win .menu-toggle, body.is-win .mobile-menu a, body.is-win .mobile-menu span,
+    body.is-win .gallery-title, body.is-win .gallery-sub,
+    body.is-win .info-name, body.is-win .info-desc,
+    body.is-win .info-en, body.is-win .info-ko,
+    body.is-win .footer-intro, body.is-win .footer-info, body.is-win .footer-copy {
+      -webkit-text-stroke: 0.004em #fff;
+    }
+    body.is-win .header-cta { -webkit-text-stroke: 0.004em #000; }
+    body.is-win.is-dark .marquee-text, body.is-win.is-dark .marquee-text-ko,
+    body.is-win.is-dark .header-nav a, body.is-win.is-dark .header-nav > span, body.is-win.is-dark .menu-toggle,
+    body.is-win.is-dark .mobile-menu a, body.is-win.is-dark .mobile-menu span,
+    body.is-win.is-dark .info-name, body.is-win.is-dark .info-desc,
+    body.is-win.is-dark .info-en, body.is-win.is-dark .info-ko,
+    body.is-win.is-dark .footer-intro, body.is-win.is-dark .footer-info,
+    body.is-win.is-dark .footer-copy {
+      -webkit-text-stroke: 0.004em #000;
+    }
+    body.is-win.is-dark .header-cta { -webkit-text-stroke: 0.004em #fff; }
+
+    /* 한글은 획이 촘촘해 같은 값에서 더 많이 깎이고, 실물 확인 결과 보정이 불필요.
+       클래스로 언어를 나누면 한글 타이틀(구움쿠킷·황후궁 삼계탕 등)이 영문 그룹에
+       섞이므로, 로드 시 실제 글자를 보고 한글이 있으면 .has-ko 를 붙여 제외한다. */
+    body.is-win .has-ko, body.is-win.is-dark .has-ko {
+      -webkit-text-stroke-width: 0;
+    }
+
+    /* ─── 링크 hover 플립 (rayraylab.com 헤더 CONTACT 규칙 그대로) ───
+       .menu_text2 { position:absolute; top:10px;
+                     transform: translateZ(20px) rotateX(90deg);
+                     transform-origin: center center; transition-duration:.3s }
+       li:hover .menu_text  { transform: translateY(-10px) rotateX(90deg) }
+       li:hover .menu_text2 { top:0; transform: translateZ(0) rotateX(0deg) }
+       top 값도 함께 전환되기 때문에 두 글자가 위로 이동하면서 눌린다.
+       오프셋 10px 은 원본 글자 15px 기준 → 0.667em 으로 환산해 크기에 따라간다. */
+    .flip-a { position: relative; display: inline-block; }
+    /* 터치 영역만 확장 — 글자 위치·크기는 그대로 */
+    .header-nav > *::before {
+      content: '';
+      position: absolute;
+      inset: -14px -16px;
+      z-index: 1;
+    }
+    .flip-a .fa,
+    .flip-a .fb { display: inline-block; white-space: nowrap; }
+    .flip-a .fb {
+      position: absolute;
+      left: 0;
+      top: 0.667em;
+      pointer-events: none;
+      transform: translateZ(20px) rotateX(90deg);
+      transform-origin: center center;
+    }
+    @media (hover: hover) {
+      .flip-a .fa,
+      .flip-a .fb { transition-duration: 0.3s; }
+      .flip-a:hover .fa { transform: translateY(-0.667em) rotateX(90deg); }
+      .flip-a:hover .fb { top: 0; transform: translateZ(0) rotateX(0deg); }
+    }
+
+    /* ─── 비활성 링크 (About) ────────────────────────────────────
+       링크는 막되 버튼 형태와 플립은 유지하고, hover 시 넘어온 글자
+       가운데에 취소선이 좌→우로 그어져 '지금은 못 들어감'을 알린다. */
+    .flip-a.is-off { cursor: default; }
+    .flip-a.is-off .fb::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    @media (hover: hover) {
+      .flip-a.is-off .fb::after { transition: transform 0.3s ease 0.08s; }
+      .flip-a.is-off:hover .fb::after { transform: scaleX(1); }
+    }
+
+    /* ─── About 사이드 패널 (Figma 485:4493) ─────────────────────
+       헤더 About 을 누르면 왼쪽에서 밀려 나온다 (레퍼런스 iroje.com 은 오른쪽).
+       열려 있는 동안 나머지 화면은 모바일 드롭다운과 같은 방식으로 흐려진다.
+       패널은 흰 배경 / 검정 글자, 그리드는 메인과 같은 #D9D9D9. */
+    .about-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(255,255,255,0);
+      backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+      pointer-events: none;
+      transition: background-color .42s cubic-bezier(.85,0,.15,1),
+                  backdrop-filter .42s cubic-bezier(.85,0,.15,1);
+    }
+    body.about-open .about-overlay {
+      background: rgba(255,255,255,.8);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      pointer-events: auto;
+    }
+    .about-panel {
+      position: fixed; top: 0; left: 0; z-index: 301;
+      width: calc(var(--vw) * 33.177);   /* Figma 637 */
+      max-width: 92vw;
+      height: 100vh;
+      height: 100dvh;      /* 모바일 주소창을 뺀 실제 높이 */
+      background: #fff; color: #000;
+      border-right: 1px solid #D9D9D9;   /* 흰 화면과의 경계 */
+      transform: translateX(-100%);
+      transition: transform .42s cubic-bezier(.85,0,.15,1);
+      overflow-y: auto; overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+    }
+    body.about-open .about-panel { transform: translateX(0); }
+    .about-panel::-webkit-scrollbar { width: 0; height: 0; }
+    /* 세로 그리드 — 스크롤 콘텐츠 전체 높이. 패널(스크롤 컨테이너)에 걸면
+       보이는 높이까지만 그려져 아래로 내리면 끊긴다 → inner 에 건다 */
+    /* 내용이 화면보다 짧아도 세로 그리드가 바닥까지 닿게 최소 높이를 패널 높이로 */
+    .about-panel-inner { position: relative; min-height: 100%; box-sizing: border-box; }
+    .about-panel-inner::before,
+    .about-panel-inner::after {
+      content: ''; position: absolute; top: 0; bottom: 0;
+      width: 1px; background: #D9D9D9; pointer-events: none;
+    }
+    .about-panel-inner::before { left: 20px; }
+    /* 오른쪽 끝 세로선·띠 없음: About 오른쪽 경계(border-right)가 곧 메인과의 경계 */
+    .about-panel-inner::after  { display: none; }
+
+    /* 헤더의 마키 아래 선은 마키 높이 '안쪽' 마지막 1px 에 그려진다 → 1px 올려 같은 줄에 맞춘다 */
+    .about-panel-inner { padding: calc(var(--vwFont) * 2.083 - 1px) 0 40px; }
+    /* 블록: 번호(74) + 본문(523), 가로 그리드는 패널 폭 전체 */
+    .ab-block {
+      display: grid;
+      grid-template-columns: calc(var(--vw) * 4.896) 1fr;   /* 1920 기준 94 = 그리드20 + 번호74 */
+      align-items: start;
+      padding: 0;                      /* 가로 그리드는 마진 없이 폭 전체 */
+      border-top: 1px solid #D9D9D9;
+      border-bottom: 1px solid #D9D9D9;
+    }
+    .ab-block + .ab-block { margin-top: -1px; }   /* 블록 사이 줄은 1개 (위아래 선을 겹친다) */
+    .ab-no {
+      /* 글자 크기가 16 vs 18 이라 같은 패딩이면 번호가 살짝 위로 뜬다.
+         차이만큼(0.075em) 내려 영문 첫 줄과 윗선을 맞춘다 */
+      padding: calc(10px + 0.075em) 0 10px 30px;   /* 좌 30 = 그리드 20 + 10 */
+      font-size: calc(var(--vwFont) * .833);   /* 16 */
+      line-height: 1.5;
+      color: #000;
+    }
+    .ab-body { padding: 10px 10px 30px 10px; }   /* 우 10 = 번호와 왼쪽 세로선 사이(10)와 같게, 아래 30 = 블록 아래 여백 */
+    .ab-body p { margin: 0; line-height: 1.5; color: #000; }
+    .ab-body .ab-en { font-size: calc(var(--vwFont) * .833); }   /* 16 — 메인 본문(.gallery-sub)과 동일 */
+    .ab-body .ab-ko { font-size: calc(var(--vwFont) * .833); margin-top: 0.75em; }  /* 16 */
+    /* 2x2 영상 */
+    .ab-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .ab-media video {
+      display: block; width: 100%; aspect-ratio: 16 / 9;
+      object-fit: cover; background: #fff;
+      mix-blend-mode: darken;   /* 영상의 흰색이 패널 흰색보다 밝게 뜨지 않도록 배경과 비교해 어두운 쪽만 그린다 */
+    }
+    .ab-copy {
+      padding: 10px 10px 10px calc(var(--vw) * 4.896 + 10px);   /* 본문 시작점과 동일 */
+      font-size: calc(var(--vwFont) * .729);   /* 14 — 메인 푸터와 동일 */
+      line-height: 1.5;
+      color: #000;
+    }
+    .ab-copy-ko { font-family: 'Pretendard Variable', sans-serif; }
+    /* 닫기: 'Close' 글자 버튼. 헤더 메뉴와 같은 글자. 패널 안 오른쪽 위,
+       글자 오른쪽 끝이 패널 오른쪽 경계에서 10px (패딩 10 이 누르는 영역) */
+    .about-close {
+      position: fixed; z-index: 302;
+      top: calc(var(--vwFont) * 2.083 / 2);            /* 맨 위 칸(마키 높이)의 가운데 */
+      left: min(calc(var(--vw) * 33.177), 92vw);       /* 패널 오른쪽 끝 */
+      transform: translate(-100%, -50%);
+      padding: 8px 10px; margin: 0;
+      border: 0; background: transparent; cursor: pointer;
+      font-family: 'Karlsbader Grotesk', 'Pretendard Variable', Arial, sans-serif;
+      font-size: calc(var(--vwFont) * 0.729); line-height: 1; color: #000;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s ease .12s;
+    }
+    body.about-open .about-close { opacity: 1; pointer-events: auto; }
+    @media (max-width: 767px) {
+      .about-panel { width: 88vw; max-width: none; }
+      /* 패널 안 오른쪽 위. 글자 오른쪽 끝이 오른쪽 세로선(10px)에서 10px */
+      .about-close { left: calc(88vw - 10px); top: 13.5px; font-size: 11px; }
+      /* 상단은 헤더 마키가 끝나는 지점(28px)에 맞추고,
+         하단은 마지막 줄이 가려지지 않게 넉넉히 */
+      .about-panel-inner { padding: 27px 0 calc(20px + env(safe-area-inset-bottom)); }
+      .ab-block { grid-template-columns: 46px 1fr; padding: 0; }
+      .ab-no { padding: calc(10px + 0.075em) 0 10px 20px; }
+      .ab-body { padding: 10px 20px 30px 10px; }
+      .about-panel-inner::before { left: 10px; }
+      .about-panel-inner::after { display: block; right: 10px; width: 1px; }
+      .ab-no { font-size: 12px; }
+      .ab-body .ab-en { font-size: 13px; }
+      .ab-body .ab-ko { font-size: 14px; }
+      .ab-copy { padding: 10px 20px 10px 56px; font-size: 13px; }
+    }
+
+    /* ─── About 2분할 (PC) ───────────────────────────────────────
+       창 폭이 1200~2560 이면 About 이 화면을 덮지 않고, 보던 화면과 나란히 선다.
+       About 은 원래 폭 그대로 나오고, 보던 화면은 남은 폭에 맞춰진다. 글자 크기는 그대로 두고
+       칸 폭만 바뀐다(1920 이상 창은 4열 → 3열). 폭 값은 JS 가 넣는다.
+       그보다 좁은 창과 모바일은 기존처럼 덮는 패널을 쓴다. */
+    body.about-split .about-overlay { display: none; }
+    body.about-split .about-panel { width: var(--about-w); max-width: none; }
+    body.about-split .about-close {
+      left: var(--about-x, var(--about-w));   /* --about-x: 패널이 움직이는 동안의 현재 폭(JS) */
+      opacity: 1; transition: none;   /* 따로 페이드하지 않고 패널과 함께 들어오고 나간다 */
+    }
+    /* 푸터: 글자가 그대로라 한 줄에 안 들어가면 다음 줄로 넘긴다 */
+    body.about-split .site-footer { flex-wrap: wrap; row-gap: 14px; column-gap: calc(var(--vw) * 2.083); }
+    body.about-split .footer-intro, body.about-split .footer-info, body.about-split .footer-copy { flex: 0 1 auto; }
+    body.about-split .footer-info { justify-content: flex-start; flex-wrap: wrap; row-gap: 6px; }
+    body.about-split .footer-copy { margin-left: auto; }
+    /* 1920 이상 창에서 남은 폭이 1920 아래로 내려가면 4열 → 3열 (위 1920 미디어쿼리 되돌림) */
+    body.about-split3 .gallery-title { font-weight: 600; }
+    body.about-split3 .project-gallery { grid-template-columns: repeat(3, 1fr); }
+    body.about-split3 .header-rules i:nth-child(2), body.about-split3 .grid-rules i:nth-child(2) { left: 33.3333%; }
+    body.about-split3 .header-rules i:nth-child(3), body.about-split3 .grid-rules i:nth-child(3) { left: 66.6667%; }
+    body.about-split3 .header-rules i:nth-child(4), body.about-split3 .grid-rules i:nth-child(4) { left: 100%; margin-left: -1px; }
+    body.about-split3 .header-rules i:nth-child(5), body.about-split3 .grid-rules i:nth-child(5) { display: none; }
+    body.about-split3 .gallery-item:nth-child(4n+1)::before { content: none; }
+    body.about-split3 .gallery-item:nth-child(3n+1)::before {
+      content: ''; position: absolute; top: 0; left: -30px;
+      width: calc(300% + 100px); height: 1px; background: #D9D9D9; z-index: 1;
+    }
+
+    /* ─── Get in Touch 전환 베일 ──────────────────────────
+       흰 페이지 위로 검정이 위에서 아래로 덮으며 컨택트로 넘어간다.
+       경계선이 보이면 안 되므로 아래쪽을 긴 그라데이션으로 흘리고
+       가우시안 블러로 한 번 더 뭉갠다. 블러가 가장자리를 반투명하게
+       갉아먹으므로 요소를 화면보다 위·좌우로 넉넉히 키워 둔다. */
+</style>
+</head>
+<body>
+
+  <div class="grid-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="header">
+
+    <div class="header-rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="marquee-section">
+      <div class="marquee-bar">
+        <div class="marquee-bar-inner">
+        <div class="marquee-track" id="marqueeTrack">
+          <div class="marquee-set">
+            <span class="marquee-text">Brand Strategy &amp; Design Agency</span>
+            <span class="marquee-text marquee-text-ko">브랜드 전략 &amp; 디자인 에이전시</span>
+            <span class="marquee-text">Brand Strategy &amp; Design Agency</span>
+            <span class="marquee-text marquee-text-ko">브랜드 전략 &amp; 디자인 에이전시</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <nav class="header-nav">
+        <a href="/" class="active flip-a"><span class="fa">Project</span><span class="fb" aria-hidden="true">Project</span></a>
+        <span class="flip-a" data-about tabindex="0"><span class="fa">About</span><span class="fb" aria-hidden="true">About</span></span>
+        <a href="https://www.behance.net/gallery/208776293/DESIGN-PORTFOLIO-" target="_blank" rel="noopener" class="flip-a"><span class="fa">Behance</span><span class="fb" aria-hidden="true">Behance</span></a>
+        <a href="https://www.instagram.com/fowarp" target="_blank" rel="noopener" class="flip-a"><span class="fa">Instagram</span><span class="fb" aria-hidden="true">Instagram</span></a>
+      </nav>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false">Menu</button>
+      <a href="/" class="header-logo-center"><img src="/media/fowarp-logo-center.svg" alt="FOWARP"></a>
+      <span class="header-cta">Get in Touch</span>
+    </div>
+    <div class="menu-overlay" aria-hidden="true"></div>
+    <div class="menu-clip">
+      <nav class="mobile-menu">
+        <div class="menu-rules" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a href="/" class="active">Project</a>
+        <span class="menu-off" data-about tabindex="0">About</span>
+        <a href="https://www.behance.net/gallery/208776293/DESIGN-PORTFOLIO-" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.instagram.com/fowarp" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="hline"></div>
+
+    <div class="info-row">
+      <div class="info-title reveal">
+        <h1 class="info-name">단백킹</h1>
+        <span class="info-desc">단백킹 브랜드 디자인</span>
+      </div>
+      <p class="info-en reveal">We branded PROTEIN KING, the most delicious way to enjoy protein. To show that a protein snack can be full of flavor, we focused on the bold taste of its rich seasoning and added grain and color halftone effects to the package background to express that intensity. 3D visuals stage the Consomm&eacute; pouch with corn and the Spicy Barbecue pouch with a grill so the difference in flavor reads at a glance, and the detail page puts key figures such as 32g of protein and 0g of sugar front and center. We designed the packaging, 3D visuals, product detail page, and banners.</p>
+      <p class="info-ko reveal">단백질을 가장 맛있게 즐기는 방법, PROTEIN KING을 브랜딩 하였습니다. 단백질 스낵도 충분히 맛있을 수 있다는 점을 보여주기 위해 풍부한 시즈닝에서 느껴지는 자극적인 맛에 집중하였으며, 패키지 배경에 그레인과 컬러 하프톤 효과를 더해 진한 맛의 인상을 표현하였습니다. 콘소메는 옥수수와, 매콤바베큐는 그릴과 함께 3D 비주얼로 연출해 맛의 차이를 한눈에 보여주고, 상세페이지에서는 단백질 32g, 당류 0g 같은 핵심 수치를 크게 강조하였습니다. 패키지와 3D 비주얼, 상세페이지, 배너를 디자인 하였습니다.</p>
+    </div>
+
+    <div class="hline"></div>
+
+    <!-- 미디어 -->
+    <div class="project-media">
+
+      <!-- 비핸스 단백킹 4장과 같은 순서·구성 (포트폴리오 상단 바와 인트로 글씨만 제외) -->
+      <div class="media-block reveal" style="aspect-ratio:1920 / 1080">
+        <img src="/media/danbaekking/01-intro.webp" alt="PROTEIN KING consomme and spicy barbecue packages" fetchpriority="high">
+      </div>
+
+      <div class="media-block reveal dark-start" style="aspect-ratio:1920 / 1080">
+        <img src="/media/danbaekking/02-package.webp" alt="PROTEIN KING package front and back" loading="lazy">
+      </div>
+
+      <div class="media-block reveal" style="aspect-ratio:1920 / 1080">
+        <img src="/media/danbaekking/03-scene.webp" alt="PROTEIN KING packages with corn and grill" loading="lazy">
+      </div>
+
+      <div class="media-block reveal" style="aspect-ratio:1920 / 1080">
+        <img src="/media/danbaekking/04-detail.webp" alt="PROTEIN KING product detail page" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-intro">
+      <span>브랜드는 디자인을 통해 성장할 수 있습니다.</span>
+      <span>FOWARP는 지금도 우리와 함께 성장할 브랜드를 기다리고 있습니다.</span>
+    </div>
+    <div class="footer-info">
+      <span>대표: 오누리</span>
+      <span>연락처: +82 10-7712-3740</span>
+      <a href="mailto:hi@fowarp.com" class="flip-a"><span class="fa">이메일: hi@fowarp.com</span><span class="fb" aria-hidden="true">이메일: hi@fowarp.com</span></a>
+      <a href="https://www.behance.net/gallery/208776293/DESIGN-PORTFOLIO-" target="_blank" rel="noopener" class="flip-a"><span class="fa">Behance</span><span class="fb" aria-hidden="true">Behance</span></a>
+      <a href="https://www.instagram.com/fowarp" target="_blank" rel="noopener" class="flip-a"><span class="fa">Instagram</span><span class="fb" aria-hidden="true">Instagram</span></a>
+    </div>
+    <p class="footer-copy">Copyright &copy; FOWARP. 모든 권리 보유.</p>
+  </footer>
+
+  
+  <!-- About 사이드 패널 -->
+  <div class="about-overlay" id="aboutOverlay"></div>
+  <aside class="about-panel" id="aboutPanel" data-lenis-prevent role="dialog" aria-modal="true" aria-label="About FOWARP" aria-hidden="true">
+    <div class="about-panel-inner">
+
+      <div class="ab-block">
+        <div class="ab-no">1</div>
+        <div class="ab-body">
+          <p class="ab-en">FOWARP is a brand agency born from the fusion of Forward and Warp. We contemplate the growth of our client’s brands and lead better user experiences through the best brand building.</p>
+          <p class="ab-ko">FOWARP는 Forward와 Warp의 단어가 만나 탄생한 브랜드 에이전시입니다. 클라이언트의 브랜드 성장을 위해 고찰하며, 최상의 브랜드 구축을 통해 더 나은 사용자 경험을 이끌어 냅니다.</p>
+        </div>
+      </div>
+
+      <div class="ab-block">
+        <div class="ab-no">2</div>
+        <div class="ab-body">
+          <div class="ab-media">
+            <video preload="none" autoplay muted loop playsinline><source data-src="/media/about/a1w.mp4" type="video/mp4"></video>
+            <video preload="none" autoplay muted loop playsinline><source data-src="/media/about/a2w.mp4" type="video/mp4"></video>
+            <video preload="none" autoplay muted loop playsinline><source data-src="/media/about/a3w.mp4" type="video/mp4"></video>
+            <video preload="none" autoplay muted loop playsinline><source data-src="/media/about/a4w.mp4" type="video/mp4"></video>
+          </div>
+          <p class="ab-en">FOWARP’s brand symbol shifts freely across materials and forms. It stands for the way FOWARP approaches each client’s circumstances with flexibility and invention, arriving at the solution that fits.</p>
+          <p class="ab-ko">FOWARP의 브랜드 심볼은 다양한 재질 및 형태로 유연하게 변화합니다. 이는 클라이언트의 다양한 상황에 항상 유연하고 창의적으로 접근하여 최적의 솔루션을 제공하는 FOWARP의 크리에이티브를 상징합니다.</p>
+        </div>
+      </div>
+
+      <div class="ab-block">
+        <div class="ab-no">3</div>
+        <div class="ab-body">
+          <p class="ab-en">Countless brands are born and disappear every day in the market. In this landscape, FOWARP proposes innovative solutions through design for brands to grow. A brand can grow through design. FOWARP is waiting for brands to grow with us even now.</p>
+          <p class="ab-ko">하루에도 수 없이 많은 브랜드들이 탄생하고 또한 사라집니다. 이러한 시장 속에서 FOWARP는 디자인을 통해 브랜드가 성장할 수 있는 독창적인 솔루션을 제안합니다. 브랜드는 디자인을 통해 성장할 수 있습니다. FOWARP는 지금도 우리와 함께 성장할 브랜드를 기다리고 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="ab-copy">Copyright © FOWARP. <span class="ab-copy-ko">모든 권리 보유.</span></div>
+    </div>
+  </aside>
+  <button class="about-close" id="aboutClose" type="button" aria-label="닫기">Close</button>
+
+<script>
+    function updateVW() {
+      var iw = window.innerWidth;
+      document.documentElement.style.setProperty('--vw', (Math.min(iw, 2560) / 100) + 'px');
+      document.documentElement.style.setProperty('--vwFont', (Math.min(iw, 1920) / 100) + 'px');
+    }
+    // 괘선은 fixed 라 뷰포트 기준이 된다. body(max-width 2560, 중앙정렬) 와
+    // 어긋나지 않도록 실제 body 박스를 재서 맞춘다.
+    function syncRules() {
+      var r = document.body.getBoundingClientRect();
+      var inset = window.innerWidth <= 767 ? 10 : 20;   // 모바일은 10px
+      var el = document.querySelector('.grid-rules');
+      if (el) {
+        el.style.left  = (r.left + inset) + 'px';
+        el.style.width = (r.width - inset * 2) + 'px';
+      }
+      // 헤더 괘선은 CSS 로 .header(fixed, 뷰포트 폭) 기준이라 바깥 괘선과 기준이
+      // 다르다. 스크롤바가 폭을 차지하는 환경(맥 '항상 표시')이나 body 가
+      // max-width 에 걸리는 넓은 화면에서 body 폭 != 뷰포트 폭 이 되는 순간
+      // 왼쪽은 붙고 오른쪽으로 갈수록 벌어진다. 같은 body 기준으로 맞춘다.
+      var hr = document.querySelector('.header-rules');
+      var hd = document.querySelector('.header');
+      if (hr && hd) {
+        hr.style.left = (r.left + inset - hd.getBoundingClientRect().left) + 'px';
+        hr.style.transform = 'none';
+        hr.style.width = (r.width - inset * 2) + 'px';
+        hr.style.maxWidth = 'none';
+      }
+    }
+    updateVW();
+    syncRules();
+    window.addEventListener('resize', function() { updateVW(); syncRules(); });
+    // 스크롤바는 콘텐츠가 다 실린 뒤에 생기기도 한다. 그때 body 폭이 줄어도
+    // resize 는 안 오므로, body 크기 변화를 직접 지켜본다.
+    if (window.ResizeObserver) new ResizeObserver(syncRules).observe(document.body);
+
+    // Smooth scroll (Lenis)
+    var lenis = new Lenis({
+      duration: 0.9,
+      easing: function(t) { return 1 - Math.pow(1 - t, 4); },
+      smoothWheel: true
+    });
+    function lenisRaf(time) { lenis.raf(time); requestAnimationFrame(lenisRaf); }
+    requestAnimationFrame(lenisRaf);
+
+    // (인트로 전환 코드 없음 — index.html에서 단일 페이지로 처리)
+
+    // 무거운 영상이 늦게 반영되면 Lenis 가 옛 문서 높이로 한계를 잡는다 → 재동기화
+    (function() {
+      function resync() { if (lenis && lenis.resize) lenis.resize(); }
+      document.querySelectorAll('video').forEach(function(v) {
+        v.addEventListener('loadedmetadata', resync);
+        v.addEventListener('loadeddata', resync);
+      });
+      window.addEventListener('load', resync);
+      setTimeout(resync, 1500); setTimeout(resync, 4000);
+    })();
+
+
+    // 배경 전환 — 마커가 올라오면 흰색→검정 (되돌리면 복귀).
+    // 인트로(.info-row)가 화면 위로 완전히 빠진 뒤에만 전환해 텍스트가 묻히지 않게 한다.
+    (function() {
+      var marker = document.querySelector('.dark-start');
+      var intro = document.querySelector('.info-row');
+      if (!marker || !intro) return;
+      function checkBg() {
+        var introGone = intro.getBoundingClientRect().bottom < -24;
+        document.body.classList.toggle('is-dark',
+          introGone && marker.getBoundingClientRect().top < window.innerHeight * 0.3277);
+      }
+      checkBg();
+      requestAnimationFrame(function() { document.body.classList.add('bg-anim'); });
+      window.addEventListener('scroll', checkBg, { passive: true });
+      window.addEventListener('resize', checkBg);
+      if (typeof lenis !== 'undefined' && lenis.on) lenis.on('scroll', checkBg);
+    })();
+
+    // Scroll reveal — getBoundingClientRect 기반 (body가 스크롤 컨테이너라 IO 대신 사용)
+    (function() {
+      var items = document.querySelectorAll('.reveal, .hline');
+      var isIntro = true;   // 최초 판정에 걸린 요소만 인트로 지연을 받는다
+      function check() {
+        var vh = window.innerHeight;
+        items.forEach(function(el) {
+          if (el.classList.contains('is-visible')) return;
+          var r = el.getBoundingClientRect();
+          // bottom>0 조건을 빼야 빠른 스크롤로 지나쳐버린 요소도 반드시 등장한다
+          if (r.top < vh * 0.95) {
+            if (isIntro) el.classList.add('is-intro');
+            el.classList.add('is-visible');
+          }
+        });
+      }
+      check();
+      isIntro = false;
+      // 모바일은 첫 화면 이후 요소를 곧바로 표시해 스크롤 중 등장 모션이 없다
+      if (window.innerWidth <= 767) {
+        items.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+      window.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      if (typeof lenis !== 'undefined' && lenis.on) lenis.on('scroll', check);
+
+    })();
+
+    /* ── Seamless marquee ── */
+    (function() {
+      var track = document.getElementById('marqueeTrack');
+      var set   = track.querySelector('.marquee-set');
+
+      var pos      = 0;
+      var PX_PER_SEC = 30; /* 화면 크기와 무관하게 초당 60px 고정 */
+      var setWidth = 0;
+      var raf;
+      var lastTime = null;
+
+      function fillClones() {
+        while (track.children.length > 1) track.removeChild(track.lastChild);
+        setWidth = set.offsetWidth;
+        var copies = Math.ceil(window.innerWidth / setWidth) + 1;
+        for (var i = 0; i < copies; i++) {
+          track.appendChild(set.cloneNode(true));
+        }
+      }
+
+      function tick(now) {
+        var delta = lastTime !== null ? now - lastTime : 0;
+        lastTime = now;
+        pos -= PX_PER_SEC * (delta / 1000);
+        if (pos <= -setWidth) pos += setWidth;
+        track.style.transform = 'translateX(' + pos + 'px)';
+        raf = requestAnimationFrame(tick);
+      }
+
+      fillClones();
+      raf = requestAnimationFrame(tick);
+
+      window.addEventListener('load', function() {
+        cancelAnimationFrame(raf);
+        lastTime = null;
+        fillClones();
+        raf = requestAnimationFrame(tick);
+      });
+
+      window.addEventListener('resize', function() {
+        cancelAnimationFrame(raf);
+        updateVW();
+        setTimeout(function() {
+          lastTime = null;
+          fillClones();
+          raf = requestAnimationFrame(tick);
+        }, 50);
+      });
+    })();
+  
+    // 모바일 햄버거 메뉴
+    (function() {
+      var toggle = document.querySelector('.menu-toggle');
+      var menu = document.querySelector('.mobile-menu');
+      if (!toggle || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('is-open', open);
+        toggle.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+        document.body.classList.toggle('menu-open', open);
+        if (typeof lenis !== 'undefined') { open ? lenis.stop() : lenis.start(); }
+      }
+      toggle.addEventListener('click', function() {
+        setOpen(!menu.classList.contains('is-open'));
+      });
+      menu.querySelectorAll('a, span').forEach(function(el) {
+        el.addEventListener('click', function() { setOpen(false); });
+      });
+      // 드롭다운 아래 빈 화면(오버레이)을 누르면 닫힌다
+      var mo = document.querySelector('.menu-overlay');
+      if (mo) mo.addEventListener('click', function() { setOpen(false); });
+    })();
+
+
+  /* 보이는 영상만 재생 — 한 페이지에서 다수를 동시 재생하면 브라우저 동시 디코더
+     상한에 걸려 재생이 시작됐다가 강제로 멈춘다(특히 Safari). 화면 밖은 정지시켜
+     동시 재생 수를 줄이고, 브라우저가 임의로 멈춘 경우엔 다시 살린다. */
+  (function () {
+    var vids = document.querySelectorAll('video[autoplay]');
+    if (!vids.length || !window.IntersectionObserver) return;
+
+    var visible = new WeakSet();
+    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+    /* 화면 근처에 올 때까지 파일을 아예 받지 않는다. source 에 src 를 박아두면
+       preload 와 무관하게 브라우저가 전부 내려받는다. data-src 로 미뤄 두고 여기서 주입한다. */
+    function load(v) {
+      if (v.dataset.loaded) return;
+      var src = v.querySelector('source[data-src]');
+      if (!src) { v.dataset.loaded = '1'; return; }
+      src.src = src.dataset.src;
+      src.removeAttribute('data-src');
+      v.dataset.loaded = '1';
+      v.load();
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { visible.add(v); load(v); play(v); }
+        else { visible.delete(v); v.pause(); }
+      });
+    }, { rootMargin: '400px 0px' });
+
+    Array.prototype.forEach.call(vids, function (v) {
+      v.addEventListener('pause', function () {
+        if (visible.has(v) && !document.hidden) setTimeout(function () { if (visible.has(v)) play(v); }, 60);
+      });
+      io.observe(v);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      Array.prototype.forEach.call(vids, function (v) { if (visible.has(v)) play(v); });
+    });
+  })();
+
+
+  /* 윈도우에서만 글자 두께 보정 (위 .is-win 규칙) */
+  (function () {
+    var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (!/win/i.test(p)) return;
+    document.body.classList.add('is-win');
+    var sel = '.marquee-text, .marquee-text-ko, .header-nav a, .header-nav > span, .menu-toggle, .mobile-menu a, .mobile-menu span,'
+            + '.gallery-title, .gallery-sub, .info-name, .info-desc, .info-en, .info-ko,'
+            + '.footer-intro, .footer-info, .footer-copy, .header-cta';
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+      if (/[\uAC00-\uD7A3]/.test(el.textContent)) el.classList.add('has-ko');
+    });
+  })();
+
+    // ─── About 사이드 패널 ─────────────────────────────────────
+    (function () {
+      var panel = document.getElementById('aboutPanel');
+      if (!panel) return;
+      var overlay = document.getElementById('aboutOverlay');
+      var closeBtn = document.getElementById('aboutClose');
+      // 영상 4개를 같은 시점에 맞춰 동시에 재생 (길이 2.4초로 동일)
+      var vids = [].slice.call(panel.querySelectorAll('video'));
+      function syncPlay() {
+        vids.forEach(function (v) { try { v.pause(); v.currentTime = 0; } catch (e) {} });
+        vids.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      }
+      if (vids.length) {
+        var ready = 0;
+        vids.forEach(function (v) {
+          if (v.readyState >= 3) { ready++; }
+          else v.addEventListener('canplay', function once() {
+            v.removeEventListener('canplay', once); ready++;
+            if (ready === vids.length) syncPlay();
+          });
+        });
+        if (ready === vids.length) syncPlay();
+        // 루프 시점이 어긋나면 다시 맞춘다
+        vids[0].addEventListener('seeked', function () {});
+        setInterval(function () {
+          if (!document.body.classList.contains('about-open')) return;
+          var t0 = vids[0].currentTime;
+          for (var i = 1; i < vids.length; i++) {
+            if (Math.abs(vids[i].currentTime - t0) > 0.12) { syncPlay(); break; }
+          }
+        }, 2000);
+      }
+
+      // ── 2분할: About 과 보던 화면이 나란히 선다 ──
+      var hdr = document.querySelector('.header');
+      var scoped = [hdr, document.querySelector('.page-body'), document.querySelector('.contact'), document.querySelector('.grid-rules')].filter(Boolean);
+      var has4 = !!document.querySelector('.project-gallery');   // 4열(1920 이상) 갤러리가 있는 페이지만 3열로 되돌린다
+      var splitOn = false, splitW = 0, splitRaf = 0;
+      function canSplit() { var iw = window.innerWidth; return iw >= 1200 && iw <= 2560; }
+      function targetW() { return Math.min(window.innerWidth, 2560) * .33177; }   // About 원래 폭 (Figma 637)
+      function applySplit(w) {
+        splitW = w;
+        document.body.style.setProperty('--about-x', w + 'px');   // X 가 패널 오른쪽 끝을 따라 움직인다
+        // 메인 좌우 여백은 20px 그대로(T=0). 줄이려면 T 만큼 왼쪽은 About 밑으로, 오른쪽은 화면 밖으로 내보낸다.
+        // 폭은 스크롤바를 뺀 폭(clientWidth) 기준. innerWidth 는 스크롤바까지 포함해 오른쪽이 어긋난다
+        var T = 0;
+        var pl = Math.max(0, w - T), on = w > 0.5;
+        var iw = window.innerWidth, ew = document.documentElement.clientWidth - pl + (on ? T : 0), bs = document.body.style;
+        document.documentElement.style.overflowX = on ? 'clip' : '';
+        bs.marginLeft = on ? pl + 'px' : ''; bs.marginRight = on ? (-T) + 'px' : '';
+        hdr.style.left = on ? pl + 'px' : ''; hdr.style.width = on ? ew + 'px' : ''; hdr.style.transform = on ? 'none' : '';
+        // 여백·칸 폭(--vw)만 남은 폭에 맞추고, 글자(--vwFont)는 건드리지 않는다
+        scoped.forEach(function (el) {
+          if (on) el.style.setProperty('--vw', (Math.min(ew, 2560) / 100) + 'px');
+          else el.style.removeProperty('--vw');
+        });
+        // 헤더 메뉴 간격도 남은 폭 비율만큼 좁힌다 (글자 크기는 그대로)
+        if (on) hdr.style.setProperty('--nav-k', (ew / document.documentElement.clientWidth).toFixed(4)); else hdr.style.removeProperty('--nav-k');
+        document.body.classList.toggle('about-split3', has4 && on && iw >= 1920 && ew < 1920);
+        syncRules();
+      }
+      function settle() { if (typeof lenis !== 'undefined' && lenis.resize) lenis.resize(); window.dispatchEvent(new Event('scroll')); }
+      function setW(w) {   // 패널이 다 나온 상태에서 폭만 바꾼다 (창 크기 변경)
+        document.body.style.setProperty('--about-w', w + 'px');
+        panel.style.transform = 'translateX(0)';
+        applySplit(w);
+      }
+      function tweenSplit(to, done) {
+        cancelAnimationFrame(splitRaf);
+        var from = splitW, pw = panel.getBoundingClientRect().width, t0 = null;
+        panel.style.transition = 'none';
+        function fr(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min((t - t0) / 460, 1);
+          var e = k < .5 ? 16 * Math.pow(k, 5) : 1 - Math.pow(-2 * k + 2, 5) / 2;
+          var w = from + (to - from) * e;
+          panel.style.transform = 'translateX(' + (w - pw).toFixed(1) + 'px)';
+          applySplit(w);
+          if (k < 1) splitRaf = requestAnimationFrame(fr);
+          else { settle(); if (done) done(); }
+        }
+        splitRaf = requestAnimationFrame(fr);
+      }
+      function endSplit() {
+        splitOn = false; applySplit(0); panel.style.transition = ''; panel.style.transform = '';
+        // 분할이 끝나는 순간 X 가 기본 자리로 돌아가며 흐려지는 잔상이 남지 않게, 페이드 없이 바로 숨긴다
+        closeBtn.style.transition = 'none';
+        document.body.classList.remove('about-split'); document.body.style.removeProperty('--about-w');
+        document.body.style.removeProperty('--about-x');
+        void closeBtn.offsetWidth;
+        requestAnimationFrame(function () { closeBtn.style.transition = ''; });
+      }
+      function open() {
+        document.body.classList.add('about-open');
+        panel.setAttribute('aria-hidden', 'false');
+        if (typeof syncPlay === 'function') syncPlay();
+        if (canSplit()) {
+          splitOn = true;
+          var w = targetW();
+          document.body.style.setProperty('--about-w', w + 'px');
+          document.body.classList.add('about-split');
+          tweenSplit(w);
+          return;
+        }
+        if (typeof lenis !== 'undefined') lenis.stop();
+      }
+      function close() {
+        document.body.classList.remove('about-open');
+        panel.setAttribute('aria-hidden', 'true');
+        if (splitOn) { tweenSplit(0, endSplit); return; }
+        if (typeof lenis !== 'undefined') lenis.start();
+      }
+      window.addEventListener('resize', function () {
+        if (!splitOn) return;
+        cancelAnimationFrame(splitRaf);
+        if (!canSplit()) { endSplit(); if (typeof lenis !== 'undefined') lenis.stop(); return; }   // 좁아지면 덮는 패널로
+        setW(targetW());
+      });
+      [].forEach.call(document.querySelectorAll('[data-about]'), function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (document.body.classList.contains('about-open')) close(); else open();
+        });
+      });
+      closeBtn.addEventListener('click', close);
+      overlay.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && document.body.classList.contains('about-open')) close();
+      });
+    })();
+</script>
+
+<script>
+  /* Get in Touch — 라이트 버전으로 검토 중이라 검정 베일 없이 바로 넘어간다.
+     도착한 페이지가 스스로 프로젝트 페이지와 같은 진입 모션을 재생한다. */
+  (function () {
+    document.querySelectorAll('.header-cta').forEach(function (el) {
+      el.style.cursor = 'pointer';
+      el.setAttribute('role', 'link');
+      el.setAttribute('tabindex', '0');
+      function go() { location.href = '/contact'; }
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+  })();
+</script>
+  <script src="/js/track.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fowarp.com/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -27,6 +27,16 @@
   </url>
   <url>
     <loc>https://fowarp.com/souptoppokki</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fowarp.com/danbaekking</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fowarp.com/kkokkochip</loc>
     <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
   </url>
